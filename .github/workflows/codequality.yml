@@ -88,7 +88,7 @@ jobs:
       # both from source on every run — a couple of minutes for a step that
       # only reformats JSON. binstall fetches the prebuilt binaries from
       # sarif-rs's own release page instead, in seconds.
-      - uses: taiki-e/install-action@1919c4a95903d2c33e4a221102edca87309fc14b # v2.89.0
+      - uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
         with:
           tool: cargo-binstall
 
@@ -113,7 +113,7 @@ jobs:
           exit "${PIPESTATUS[0]}"
 
       - name: Upload to code scanning
-        uses: github/codeql-action/upload-sarif@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
         with:
           sarif_file: ${{ env.WORKING_DIRECTORY }}/clippy.sarif
           category: clippy
